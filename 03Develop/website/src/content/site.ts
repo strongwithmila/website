@@ -334,3 +334,28 @@ export const enquiry = {
 export const footer = {
   disclaimer: 'Coaching does not replace medical advice, diagnosis or treatment. In an emergency in Germany, call 112.',
 };
+
+/**
+ * Privacy policy page (/privacy). The policy texts themselves are in
+ * src/policies/en.md (English) and de.md (German).
+ */
+export const privacy = {
+  // TODO(Mila): fill in the real date when the reviewed policy is published.
+  effectiveDate: { en: '[publication date]', de: '[Veröffentlichungsdatum]' },
+  // Shows a "draft, awaiting legal review" notice at the top of the page.
+  // Set to true only after the German legal review is done.
+  reviewed: false,
+};
+
+/**
+ * Website analytics. Keep `enabled: false` for now.
+ *
+ * Switching it to true only changes the privacy policy wording (the Google
+ * Analytics sections in en.md and de.md appear). It does NOT add Google
+ * Analytics to the site. Turn it on in the same change that adds a cookie
+ * consent banner, a "Cookie settings" footer link and the Analytics script
+ * that loads only after consent; never on its own.
+ */
+export const analytics = {
+  enabled: false,
+};

@@ -55,6 +55,17 @@ Setup (already done in Vercel → Settings → Environments, for Production and 
   to opening a pre-filled email.
 - Privacy policy must name Vercel and Brevo as processors and state how long enquiries are kept.
 
+## Privacy policy
+
+- `/privacy` shows the English policy; the **Deutsch** button (or a link to `/privacy#de`) shows the
+  German Datenschutzerklärung. Edit the texts in `src/policies/en.md` and `src/policies/de.md`, and
+  always change both together.
+- In `site.ts`: `privacy.effectiveDate` is the date shown at the top, and `privacy.reviewed: true`
+  removes the "draft awaiting legal review" notice.
+- `analytics.enabled` only switches the Google Analytics wording in both policies on or off. It does
+  not install Analytics. Turn it on together with a cookie consent banner, a "Cookie settings" footer
+  link and the Analytics script that loads only after consent.
+
 ## Before going live
 
 See `docs/ROADMAP.md` → "Launch checklist". In short: confirm offer/price/location, add real
@@ -68,5 +79,6 @@ src/content/site.ts     all editable copy and settings
 src/components/         one file per page section
 src/layouts/            page shell (SEO tags) and legal-page shell
 src/pages/              index, privacy, imprint
+src/policies/           privacy policy texts (en.md, de.md)
 src/styles/global.css   design tokens and base styles
 ```

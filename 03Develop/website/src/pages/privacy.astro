@@ -1,20 +1,124 @@
 ---
 import Legal from '../layouts/Legal.astro';
-import { contact } from '../content/site';
+import { privacy, analytics } from '../content/site';
+import { renderPolicy } from '../utils/policy';
+import { url } from '../utils/url';
+import en from '../policies/en.md?raw';
+import de from '../policies/de.md?raw';
+
+// The address visitors see in the policy: the custom domain once SITE_URL is set
+const siteUrl = new URL(url('/'), Astro.site).href;
+
+const [enHtml, deHtml] = await Promise.all([
+  renderPolicy(en, { analytics: analytics.enabled, values: { siteUrl, effectiveDate: privacy.effectiveDate.en } }),
+  renderPolicy(de, { analytics: analytics.enabled, values: { siteUrl, effectiveDate: privacy.effectiveDate.de } }),
+]);
 ---
 
 <Legal title="Privacy policy">
-  <p class="draft">
-    Placeholder — the full Datenschutzerklärung must be written and legally reviewed before this site goes live.
-  </p>
-  <p>Points the final policy will need to cover (for the reviewer):</p>
-  <ul>
-    <li>Controller name and address, and contact: {contact.email}</li>
-    <li>What the enquiry form collects (name, email, goal, optional message), the purpose (replying to the enquiry) and the legal basis</li>
-    <li>Which form service or email provider processes submissions, and any data-processing agreement</li>
-    <li>Hosting provider and server logs</li>
-    <li>How long enquiries are kept and how to request deletion</li>
-    <li>Visitor rights under the GDPR and the right to complain to a supervisory authority</li>
-    <li>Fonts are self-hosted; the site sets no cookies and uses no analytics or tracking at present</li>
-  </ul>
+  <p class="subtitle" lang="de">Datenschutzerklärung</p>
+
+  {
+    !privacy.reviewed && (
+      <p class="draft">
+        Draft awaiting legal review. Entwurf, rechtliche Prüfung ausstehend.
+      </p>
+    )
+  }
+
+  <nav class="lang-switch" aria-label="Language / Sprache">
+    <a href="#en" hreflang="en" lang="en" data-lang="en">English</a>
+    <a href="#de" hreflang="de" lang="de" data-lang="de">Deutsch</a>
+  </nav>
+
+  <div class="policies">
+    <section id="en" class="policy" lang="en" aria-label="Privacy policy (English)">
+      <Fragment set:html={enHtml} />
+    </section>
+    <section id="de" class="policy" lang="de" aria-label="Datenschutzerklärung (Deutsch)">
+      <Fragment set:html={deHtml} />
+    </section>
+  </div>
 </Legal>
+
+<script>
+  // Marks the language being shown, for screen readers and styling.
+  // Without JavaScript both links still work; this only updates the marker.
+  const links = document.querySelectorAll<HTMLAnchorElement>('.lang-switch a');
+  const update = () => {
+    const current = location.hash === '#de' ? 'de' : 'en';
+    links.forEach((a) => (a.dataset.lang === current ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+  };
+  update();
+  window.addEventListener('hashchange', update);
+</script>
+
+<style>
+  .subtitle {
+    margin: -0.5rem 0 1.5rem;
+    font-family: var(--font-serif);
+    font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.6rem);
+    color: var(--plum);
+  }
+  .lang-switch {
+    display: flex;
+    gap: 0.5rem;
+    margin-block: 1.5rem 2.5rem;
+  }
+  .lang-switch a {
+    padding: 0.55rem 1.1rem;
+    border: 1.5px solid var(--plum);
+    border-radius: 999px;
+    color: var(--plum);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .lang-switch a:hover {
+    background: var(--offwhite);
+  }
+  .lang-switch a[aria-current='true'] {
+    background: var(--plum);
+    color: var(--cream);
+  }
+
+  /* English shows by default; #de (from the switch or a link) shows German instead.
+     Older browsers without :has() show both languages, one after the other. */
+  #de:not(:target) {
+    display: none;
+  }
+  .policies:has(#de:target) #en {
+    display: none;
+  }
+
+  .policy :global(h2) {
+    margin-top: 2.75rem;
+    font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.75rem);
+  }
+  .policy :global(h3) {
+    margin-top: 2rem;
+    font-size: 1.2rem;
+  }
+  .policy :global(a) {
+    overflow-wrap: anywhere;
+  }
+  .policy :global(table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  .policy :global(th),
+  .policy :global(td) {
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+  .policy :global(th) {
+    color: var(--plum);
+  }
+  .policy :global(code) {
+    font-size: 0.9em;
+  }
+</style>
