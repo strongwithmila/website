@@ -14,7 +14,7 @@ A record of the discussions and decisions from every Claude chat about this proj
 | Area | Current state | Status |
 | --- | --- | --- |
 | Stack | Astro static site plus one server function (`/api/enquiry`) | Decided |
-| Hosting | Vercel, `strong-website.vercel.app`, function region Frankfurt (fra1) | Decided |
+| Hosting | Vercel, `strongwithmila.vercel.app` (was `strong-website.vercel.app` until Dec 2026), function region Frankfurt (fra1) | Decided |
 | Repository | `github.com/strongwithmila/website` (public), work goes straight to `main` | Decided |
 | Enquiries | Own form → Vercel function → Brevo (EU) → strongwithmila@gmail.com, nothing stored | Decided |
 | Brand colours | Brand-board codes (see 2 Nov) | Decided |

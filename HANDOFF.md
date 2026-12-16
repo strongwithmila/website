@@ -4,7 +4,7 @@
 
 *Updated 26 Nov 2026.*
 
-- **Live:** [strong-website.vercel.app](https://strong-website.vercel.app/). This is a single-page Astro site hosted on Vercel. Enquiries go through the site's own form, a Vercel function and Brevo, and land in Mila's inbox. Nothing is stored.
+- **Live:** [strongwithmila.vercel.app](https://strongwithmila.vercel.app/). This is a single-page Astro site hosted on Vercel. Enquiries go through the site's own form, a Vercel function and Brevo, and land in Mila's inbox. Nothing is stored.
 - **Last site change (7 Nov):** new hero and About photo edits, and a rebuilt link-preview image. "Serene Tree Pose in a Cozy Living Room" is in the images folder but not used yet.
 - **Since then:**
   - 24 Nov: `decision-log.md` added (it covers every chat up to 11 Nov).
