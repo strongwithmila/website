@@ -70,7 +70,7 @@ Setup (already done in Vercel → Settings → Environments, for Production and 
 
 See `docs/ROADMAP.md` → "Launch checklist". In short: confirm offer/price/location, add real
 photo + logo, write and legally review Impressum and
-Datenschutzerklärung, set `SITE_URL`.
+Datenschutzerklärung. (Domain strongwithmila.com is already the default.)
 
 ## Structure
 

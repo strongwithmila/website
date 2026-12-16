@@ -2,10 +2,10 @@ import { defineConfig, envField } from 'astro/config';
 import vercel from '@astrojs/vercel';
 
 // SITE_URL: the site's domain (used for canonical URL and social tags). Defaults to the
-// current Vercel address; set SITE_URL in Vercel once a custom domain is connected.
+// official domain, strongwithmila.com. Set SITE_URL only to override it (e.g. a preview).
 // BASE_PATH: the sub-folder the site lives in, e.g. '/my-portfolio' on GitHub Pages.
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://strongwithmila.vercel.app',
+  site: process.env.SITE_URL || 'https://strongwithmila.com',
   base: process.env.BASE_PATH || '/',
   // Pages stay static; only /api/enquiry runs as a small server function on Vercel.
   adapter: vercel(),

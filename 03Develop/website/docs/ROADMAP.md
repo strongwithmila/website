@@ -18,7 +18,8 @@
 - [x] Choose form service (Brevo via a Vercel function)
 - [ ] Sign Brevo and Vercel DPAs; test a real submission on the live site
 - [x] Choose host (Vercel)
-- [ ] Connect custom domain; set `SITE_URL`; add sitemap
+- [x] Connect custom domain (strongwithmila.com)
+- [ ] Add sitemap
 - [ ] Write Impressum and Datenschutzerklärung; professional legal review
 - [ ] Decide enquiry retention period
 - [ ] Final visual QA on real phones (iOS Safari, Android Chrome)

@@ -4,7 +4,7 @@
 
 *Updated 26 Nov 2026.*
 
-- **Live:** [strongwithmila.vercel.app](https://strongwithmila.vercel.app/). This is a single-page Astro site hosted on Vercel. Enquiries go through the site's own form, a Vercel function and Brevo, and land in Mila's inbox. Nothing is stored.
+- **Live:** [strongwithmila.com](https://strongwithmila.com/). This is a single-page Astro site hosted on Vercel. Enquiries go through the site's own form, a Vercel function and Brevo, and land in Mila's inbox. Nothing is stored.
 - **Last site change (7 Nov):** new hero and About photo edits, and a rebuilt link-preview image. "Serene Tree Pose in a Cozy Living Room" is in the images folder but not used yet.
 - **Since then:**
   - 24 Nov: `decision-log.md` added (it covers every chat up to 11 Nov).
@@ -79,6 +79,7 @@ Last swept: 2026-11-26 (sessions 2026-10-29 → 2026-11-26, 5 sessions in this f
 
 ### Outside Claude (Vercel, Brevo, domain, legal review)
 - [ ] Sign the Brevo DPA and the Vercel DPA. Limit the Brevo API key to sending only.
-- [ ] Buy or connect a custom domain, set `SITE_URL` in Vercel, and send email from that domain.
+- [x] Connect the custom domain strongwithmila.com (16 Dec; now the site default)
+- [ ] In Vercel, remove or update any old `SITE_URL` value, make strongwithmila.com the primary domain, and send email from that domain.
 - [ ] Have the Impressum, Datenschutzerklärung and form consent text professionally reviewed.
 - [ ] GitHub: invite the reviewer as a collaborator, and add a protection rule to `main` if Mila wants one.
