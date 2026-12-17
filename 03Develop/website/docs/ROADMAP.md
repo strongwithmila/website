@@ -17,7 +17,8 @@
 - [ ] Replace typographic wordmark with the official logo file
 - [x] Choose form service (Brevo via a Vercel function)
 - [ ] Sign Brevo and Vercel DPAs; test a real submission on the live site
-- [ ] Review the enquiry confirmation email; test it on a Vercel preview (internal email + confirmation arrive, nothing else)
+- [x] Enquiry confirmation email live and tested (17 Dec 2026)
+- [ ] Optional: tick Preview for the Brevo settings in Vercel so preview copies can send test enquiries
 - [ ] Mention the confirmation email in the privacy policy (EN + DE)
 - [x] Choose host (Vercel)
 - [x] Connect custom domain (strongwithmila.com)
