@@ -7,6 +7,16 @@ import vercel from '@astrojs/vercel';
 export default defineConfig({
   site: process.env.SITE_URL || 'https://strongwithmila.com',
   base: process.env.BASE_PATH || '/',
+  // Short links. strongwithmila.com/book forwards to the Zoho Calendar booking page.
+  // To change where it goes, replace the destination URL and redeploy.
+  // 302 (temporary) on purpose: browsers don't remember it, so a new Zoho link takes effect at once.
+  redirects: {
+    '/book': {
+      status: 302,
+      destination:
+        'https://calendar.zoho.eu/zc/view/slot-booking/0801123e76f0588d9cc535df1bbf5e8300007f882915d33d5d4132cc142050e76307c21018f8bce312a51244d25bf48a8306b1047a5d18eb757a660987ae7e09e25d',
+    },
+  },
   // Pages stay static; only /api/enquiry runs as a small server function on Vercel.
   adapter: vercel(),
   // Private settings for sending enquiry emails, set in Vercel (Settings → Environments).
