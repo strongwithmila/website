@@ -4,8 +4,10 @@
 //
 // The intake form holds health, nutrition and cycle answers. This code therefore:
 // - never stores or logs the payload, and never logs the respondent's email address;
-// - reads only the form ID, submission ID and the one email field, then drops the rest;
-// - sends Brevo only the recipient address and the template ID (no answers, no params);
+// - reads only the form ID, submission ID, the email field and the preferred-name field, then
+//   drops the rest;
+// - sends Brevo only the recipient address, the template ID and the preferred name (as
+//   params.FIRSTNAME, Mila's decision of 17 Dec 2026). No other answers.
 // - stores only a one-way hash of the submission ID, which Vercel Blob deletes after 30 days.
 //
 // Flow for each webhook call (Tally waits at most 10 seconds and retries a failed call after
@@ -28,6 +30,8 @@ export interface IntakeConfig {
   formId: string;
   /** The email question's key or ID, as Tally shows it (e.g. "question_ab12Cd" or its ID). */
   emailFieldId: string;
+  /** The preferred-name question, found by its label (or key/ID if given). Omit to send no name. */
+  nameField?: { label?: string; id?: string };
   templateId: number;
   senderName: string;
   senderEmail: string;
@@ -95,6 +99,7 @@ export function verifyTallySignature(rawBody: string, header: string | null, sec
 
 interface TallyField {
   key?: unknown;
+  label?: unknown;
   type?: unknown;
   value?: unknown;
 }
@@ -108,6 +113,25 @@ export function findRespondentEmail(fields: unknown, emailFieldId: string): stri
   const field = (fields as TallyField[]).find((f) => typeof f?.key === 'string' && fieldMatches(f.key, emailFieldId));
   const value = typeof field?.value === 'string' ? field.value.trim() : '';
   return isEmail(value) ? value : null;
+}
+
+/** Compare question labels without case, punctuation or extra spaces ("Preferred name?" = "preferred name"). */
+const normalise = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+
+/**
+ * The respondent's preferred name, from the question with that label (or key/ID). Trimmed, at most
+ * 60 characters, and stripped of characters that could be read as markup in the email template.
+ */
+export function findPreferredName(fields: unknown, nameField: IntakeConfig['nameField']): string | null {
+  if (!Array.isArray(fields) || !nameField || (!nameField.label && !nameField.id)) return null;
+  const field = (fields as TallyField[]).find((f) => {
+    if (nameField.id && typeof f?.key === 'string' && fieldMatches(f.key, nameField.id)) return true;
+    return !!nameField.label && typeof f?.label === 'string' && normalise(f.label) === normalise(nameField.label);
+  });
+  if (typeof field?.value !== 'string') return null;
+  // Remove control characters and anything markup-like, then tidy spaces
+  const clean = field.value.replace(/[\u0000-\u001f\u007f<>{}\[\]"\\]/g, '').replace(/\s+/g, ' ').trim();
+  return clean ? clean.slice(0, 60).trim() : null;
 }
 
 /** Field keys and types only (never labels or answers), to help find the right email field. */
@@ -124,19 +148,20 @@ const describeFields = (fields: unknown) =>
 // ---------------------------------------------------------------------------
 
 /**
- * Only the recipient address and the template. No name, answers or params. A transactional send
- * does not subscribe anyone to a list. The two tracking flags ask Brevo not to track this
+ * Only the recipient address, the template and, if given, the preferred name as params.FIRSTNAME.
+ * No other answers. A transactional send does not subscribe anyone to a list. The two tracking flags ask Brevo not to track this
  * recipient where the account supports it (removeTrackingPixel: Enterprise plans only;
  * contactPixelTrackingConsent: only if per-contact tracking consent is switched on). Both are
  * accepted and ignored otherwise.
  */
-export function buildIntakeConfirmation(email: string, c: IntakeConfig) {
+export function buildIntakeConfirmation(email: string, c: IntakeConfig, firstName?: string | null) {
   return {
     templateId: c.templateId,
     sender: { name: c.senderName, email: c.senderEmail },
     replyTo: { email: c.replyToEmail, name: c.senderName },
     to: [{ email, contactPixelTrackingConsent: false, removeTrackingPixel: true }],
     tags: ['intake-confirmation'],
+    ...(firstName ? { params: { FIRSTNAME: firstName } } : {}),
   };
 }
 
@@ -204,6 +229,10 @@ export async function handleTallyIntake(request: Request, deps: IntakeDeps): Pro
     );
     return json(200, { ok: true, ignored: 'email' });
   }
+  const firstName = findPreferredName(data.fields, config.nameField);
+  if (!firstName && config.nameField) {
+    log(`Intake confirmation will use the template's default greeting: no answer found for "${config.nameField.label ?? config.nameField.id}".`);
+  }
   // Drop the answers as early as possible
   data.fields = undefined;
 
@@ -235,7 +264,7 @@ export async function handleTallyIntake(request: Request, deps: IntakeDeps): Pro
     return json(503, { ok: false });
   }
 
-  const sent = await send(config.apiKey, buildIntakeConfirmation(email, config)).catch(
+  const sent = await send(config.apiKey, buildIntakeConfirmation(email, config, firstName)).catch(
     () => ({ ok: false as const, reason: 'unexpected error' }),
   );
   if (!sent.ok) {

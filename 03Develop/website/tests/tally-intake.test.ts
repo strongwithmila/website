@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import { createHmac } from 'node:crypto';
 import {
   buildIntakeConfirmation,
+  findPreferredName,
   findRespondentEmail,
   handleTallyIntake,
   submissionKey,
@@ -28,6 +29,7 @@ const config = (overrides: Partial<IntakeConfig> = {}): IntakeConfig => ({
   apiKey: API_KEY,
   formId: 'yPbN4W',
   emailFieldId: EMAIL_FIELD,
+  nameField: { label: 'Preferred name' },
   templateId: 4,
   senderName: 'Mila | Coaching',
   senderEmail: 'coaching@example.test',
@@ -35,7 +37,7 @@ const config = (overrides: Partial<IntakeConfig> = {}): IntakeConfig => ({
   ...overrides,
 });
 
-const payload = (overrides: { formId?: string; submissionId?: string; emailKey?: string; email?: string; eventType?: string } = {}) => ({
+const payload = (overrides: { formId?: string; submissionId?: string; emailKey?: string; email?: string; eventType?: string; preferredName?: string | null } = {}) => ({
   eventId: '00000000-0000-4000-8000-000000000001',
   eventType: overrides.eventType ?? 'FORM_RESPONSE',
   createdAt: '2026-12-17T12:00:00.000Z',
@@ -47,7 +49,10 @@ const payload = (overrides: { formId?: string; submissionId?: string; emailKey?:
     formName: 'Strong with Mila — Client Intake Form',
     createdAt: '2026-12-17T12:00:00.000Z',
     fields: [
-      { key: 'question_aaa111', label: 'First name', type: 'INPUT_TEXT', value: 'Synthetic Client' },
+      { key: 'question_aaa111', label: 'Full legal name', type: 'INPUT_TEXT', value: 'Synthetic Client' },
+      ...(overrides.preferredName === null
+        ? []
+        : [{ key: 'question_ppp000', label: 'Preferred name', type: 'INPUT_TEXT', value: overrides.preferredName ?? 'Synthname' }]),
       { key: overrides.emailKey ?? `question_${EMAIL_FIELD}`, label: 'Email', type: 'INPUT_EMAIL', value: overrides.email ?? RESPONDENT },
       { key: 'question_bbb222', label: 'Health notes', type: 'TEXTAREA', value: SENSITIVE },
       { key: 'question_ccc333', label: 'Emergency contact email', type: 'INPUT_EMAIL', value: 'other.person@example.test' },
@@ -104,14 +109,16 @@ test('a signed submission from the intake form sends Brevo template 4 to the res
     replyTo: { email: 'coaching@example.test', name: 'Mila | Coaching' },
     to: [{ email: RESPONDENT, contactPixelTrackingConsent: false, removeTrackingPixel: true }],
     tags: ['intake-confirmation'],
+    params: { FIRSTNAME: 'Synthname' },
   });
   assert.ok(store.keys.has(submissionKey('yPbN4W', 'synth01')), 'submission recorded');
 });
 
-test('no intake answers, names or other addresses reach Brevo', async () => {
+test('only the preferred name reaches Brevo: no other answers, full name or other addresses', async () => {
   const { calls } = await run(request(payload()));
+  assert.deepEqual(Object.keys(calls[0].params), ['FIRSTNAME']);
   const sent = JSON.stringify(calls);
-  for (const s of [SENSITIVE, 'Synthetic Client', 'other.person@example.test', 'synth01', 'params', 'listIds']) {
+  for (const s of [SENSITIVE, 'Synthetic Client', 'other.person@example.test', 'synth01', 'listIds']) {
     assert.ok(!sent.includes(s), `leaked to Brevo: ${s}`);
   }
 });
@@ -120,7 +127,7 @@ test('nothing sensitive is logged or returned, on success or failure', async () 
   for (const send of [fakeSend(), fakeSend({ ok: false, status: 500, reason: 'Server error' })]) {
     const { logs, body } = await run(request(payload()), { send });
     const all = logs.join('\n') + JSON.stringify(body);
-    for (const s of [SENSITIVE, RESPONDENT, 'Synthetic Client', API_KEY, SECRET, 'synth01']) {
+    for (const s of [SENSITIVE, RESPONDENT, 'Synthetic Client', 'Synthname', API_KEY, SECRET, 'synth01']) {
       assert.ok(!all.includes(s), `leaked: ${s}`);
     }
   }
@@ -293,4 +300,36 @@ test('duplicate key is a hash: it reveals neither the form nor the submission ID
   assert.match(key, /^[0-9a-f]{64}$/);
   assert.notEqual(key, submissionKey('yPbN4W', 'synth02'));
   assert.ok(!buildIntakeConfirmation(RESPONDENT, config()).tags.join('').includes('synth'));
+});
+
+// --- Preferred name ---------------------------------------------------------------------------
+
+test('the preferred name is found by its label, ignoring case and punctuation', () => {
+  const fields = (label: string) => [{ key: 'question_x1', label, type: 'INPUT_TEXT', value: 'Synthname' }];
+  for (const label of ['Preferred name', 'preferred name', 'Preferred name?', '  Preferred  Name * ']) {
+    assert.equal(findPreferredName(fields(label), { label: 'Preferred name' }), 'Synthname', label);
+  }
+  assert.equal(findPreferredName(fields('Full legal name'), { label: 'Preferred name' }), null);
+  assert.equal(findPreferredName(fields('Preferred name'), undefined), null);
+  // A key or ID works too
+  assert.equal(findPreferredName(fields('Anything'), { id: 'x1' }), 'Synthname');
+});
+
+test('the preferred name is tidied before it goes to Brevo', () => {
+  const name = (value: string) => findPreferredName([{ key: 'k', label: 'Preferred name', type: 'INPUT_TEXT', value }], { label: 'Preferred name' });
+  assert.equal(name('  Synth   Name  '), 'Synth Name');
+  assert.equal(name('<b>Synth</b>{{x}}'), 'bSynth/bx');
+  assert.equal(name('Zoë-Ann'), 'Zoë-Ann');
+  assert.equal(name('x'.repeat(100))!.length, 60);
+  assert.equal(name('   '), null);
+});
+
+test('without a preferred name the email is still sent, with no params', async () => {
+  for (const p of [payload({ preferredName: null }), payload({ preferredName: '' })]) {
+    const { res, calls, logs } = await run(request(p));
+    assert.equal(res.status, 200);
+    assert.equal(calls.length, 1);
+    assert.ok(!('params' in calls[0]));
+    assert.match(logs.join('\n'), /default greeting/);
+  }
 });

@@ -14,12 +14,15 @@ Confirmation") from **Mila | Coaching <coaching@strongwithmila.com>**.
 | Data | What happens |
 | --- | --- |
 | Intake answers (health, nutrition, cycle…) | Read by nothing. Not stored, not logged, not sent anywhere. |
-| Respondent's email address | Sent to Brevo as the recipient, nothing else. Never logged. |
+| Respondent's email address | Sent to Brevo as the recipient. Never logged. |
+| Answer to "Preferred name" | Sent to Brevo as `params.FIRSTNAME` for the greeting (Mila's decision, 17 Dec 2026), so it also appears in Brevo's sending logs. Never logged here. Found by the question's wording; if it is reworded in Tally, update `intakeConfirmation.nameField.label` in `site.ts`. |
 | Submission ID | Turned into a one-way hash and kept as an empty marker file in a private Vercel Blob store, deleted automatically after 30 days. Used only to avoid sending twice. |
 | Logs (Vercel) | Only short status lines such as "Intake confirmation already sent for submission 3fa2c1d9". No addresses, no answers, no payload. Vercel does not record request bodies. |
 
-Brevo receives no template parameters, so the template must not rely on `{{ params.… }}` or contact
-attributes such as a first name. Transactional sends do not add anyone to a list.
+Brevo receives one template parameter, `FIRSTNAME`. In template 4 the greeting must use
+`{{ params.FIRSTNAME }}` (not `{{ contact.FIRSTNAME }}`: respondents are not Brevo contacts), ideally
+with a fallback for an empty answer, e.g. `Hi {{ params.FIRSTNAME | default : "there" }},`.
+Transactional sends do not add anyone to a list.
 
 ## How it reacts
 
@@ -41,7 +44,8 @@ well under a second and a slow one still ends inside the limit.
 
 1. **Senders, domains & dedicated IPs → Senders:** make sure `coaching@strongwithmila.com` is listed
    and verified (or that the strongwithmila.com domain is authenticated). Otherwise Brevo refuses the send.
-2. **Transactional → Templates:** template 4 is **active**, uses no personalisation fields, and has
+2. **Transactional → Templates:** template 4 is **active**, greets with
+   `{{ params.FIRSTNAME | default : "there" }}` and uses no other personalisation fields, and has
    as few links as possible (Brevo tracks link clicks in transactional emails and has no per-email
    off switch except on Enterprise plans).
 3. Make sure the `coaching@` mailbox exists in Zoho Mail, because replies go there.
@@ -81,7 +85,7 @@ deployments, so deploy after steps 2–3, or click **Redeploy**.
 ### 6. Test with synthetic data
 
 1. Fill in the form with made-up answers and an email address you can check.
-2. Expect the confirmation email within a minute.
+2. Expect the confirmation email within a minute, greeting you with the preferred name you entered.
 3. Tally → the webhook's events log (🕔 icon): the call shows **200**.
 4. If no email arrives, check Vercel → **Logs** for a line starting with "Intake":
    - `no valid email in field "…". Email fields in this form: question_xxxx` → the email field ID is

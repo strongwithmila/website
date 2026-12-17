@@ -74,8 +74,8 @@ form error until these are also ticked for Preview):
 ## Tally intake confirmation
 
 The Tally Client Intake Form calls `/api/webhooks/tally/intake`, which sends the respondent Brevo
-template 4. It checks Tally's signature, reads only the email address, never stores or logs intake
-answers, and uses a private Vercel Blob store (hashed submission IDs, deleted after 30 days) so each
+template 4. It checks Tally's signature, reads only the email address and preferred name (sent as the
+greeting), never stores or logs the other intake answers, and uses a private Vercel Blob store (hashed submission IDs, deleted after 30 days) so each
 submission is confirmed once. Setup, privacy details and testing: `docs/TALLY-INTAKE-WEBHOOK.md`.
 
 Extra Vercel settings: `TALLY_INTAKE_SIGNING_SECRET` (Sensitive) and `BLOB_READ_WRITE_TOKEN`
