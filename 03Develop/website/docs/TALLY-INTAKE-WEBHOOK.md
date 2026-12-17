@@ -55,7 +55,9 @@ well under a second and a slow one still ends inside the limit.
 1. Vercel → **strong-website** → **Storage** → **Create** → **Blob**.
 2. Access: **Private**. Region: **Frankfurt (fra1)**. Neither can be changed later.
 3. Connect it to the **strong-website** project for **Production** (Preview too if you want to test
-   previews). Vercel adds `BLOB_READ_WRITE_TOKEN` to the project automatically.
+   previews). Vercel adds `BLOB_STORE_ID` to the project and authenticates with OIDC (a short-lived
+   token per request), so there is no long-lived Blob token to look after. `BLOB_WEBHOOK_PUBLIC_KEY`,
+   which Vercel also adds, is not used. Done 17 Dec 2026: store `swm-intake-deduplication`, Frankfurt, private.
 
 ### 3. Signing secret
 

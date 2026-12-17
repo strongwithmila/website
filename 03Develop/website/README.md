@@ -78,8 +78,8 @@ template 4. It checks Tally's signature, reads only the email address and prefer
 greeting), never stores or logs the other intake answers, and uses a private Vercel Blob store (hashed submission IDs, deleted after 30 days) so each
 submission is confirmed once. Setup, privacy details and testing: `docs/TALLY-INTAKE-WEBHOOK.md`.
 
-Extra Vercel settings: `TALLY_INTAKE_SIGNING_SECRET` (Sensitive) and `BLOB_READ_WRITE_TOKEN`
-(added automatically when the Blob store is connected).
+Extra Vercel settings: `TALLY_INTAKE_SIGNING_SECRET` (Sensitive) and `BLOB_STORE_ID` (added
+automatically when the Blob store is connected; access uses Vercel's OIDC, no static token).
 
 ## Privacy policy
 

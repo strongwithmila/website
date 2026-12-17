@@ -28,7 +28,9 @@ export default defineConfig({
       ENQUIRY_FROM_EMAIL: envField.string({ context: 'server', access: 'secret', optional: true }),
       // Tally Client Intake Form webhook (src/pages/api/webhooks/tally/intake.ts)
       TALLY_INTAKE_SIGNING_SECRET: envField.string({ context: 'server', access: 'secret', optional: true }),
-      // Added by Vercel when the private Blob store is connected; used for duplicate protection
+      // Duplicate protection (private Blob store). Vercel adds BLOB_STORE_ID when the store is
+      // connected and authenticates with OIDC; BLOB_READ_WRITE_TOKEN is only for older connections.
+      BLOB_STORE_ID: envField.string({ context: 'server', access: 'secret', optional: true }),
       BLOB_READ_WRITE_TOKEN: envField.string({ context: 'server', access: 'secret', optional: true }),
     },
   },

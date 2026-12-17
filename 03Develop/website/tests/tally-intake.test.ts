@@ -333,3 +333,62 @@ test('without a preferred name the email is still sent, with no params', async (
     assert.match(logs.join('\n'), /default greeting/);
   }
 });
+
+// --- Blob store authentication (OIDC) ----------------------------------------------------------
+
+import { BlobNotFoundError } from '@vercel/blob';
+import { createBlobSentStore, resolveBlobAuth, type BlobApi } from '../src/lib/blob-sent-store.ts';
+
+test('Blob auth prefers OIDC (store ID + per-request token) and needs no static token', () => {
+  const req = (h: Record<string, string> = {}) => new Request('https://x.test', { headers: h });
+  assert.deepEqual(resolveBlobAuth({ storeId: 'store_synth' }, req({ 'x-vercel-oidc-token': 'oidc.synth.jwt' })), {
+    storeId: 'store_synth',
+    oidcToken: 'oidc.synth.jwt',
+  });
+  // Header missing: the SDK finds the token itself
+  assert.deepEqual(resolveBlobAuth({ storeId: 'store_synth' }, req()), { storeId: 'store_synth' });
+  // OIDC wins over an old static token
+  assert.deepEqual(resolveBlobAuth({ storeId: 'store_synth', readWriteToken: 'vercel_blob_rw_synth' }, req()), { storeId: 'store_synth' });
+  assert.deepEqual(resolveBlobAuth({ readWriteToken: 'vercel_blob_rw_synth' }), { token: 'vercel_blob_rw_synth' });
+  assert.equal(resolveBlobAuth({}), null);
+});
+
+test('the Blob store passes OIDC credentials and writes private, self-deleting markers', async () => {
+  const calls: Array<{ fn: string; path: string; opts: any }> = [];
+  let exists = false;
+  const api = {
+    head: async (path: string, opts: any) => {
+      calls.push({ fn: 'head', path, opts });
+      if (!exists) throw new BlobNotFoundError();
+      return {} as any;
+    },
+    put: async (path: string, _body: unknown, opts: any) => {
+      calls.push({ fn: 'put', path, opts });
+      exists = true;
+      return {} as any;
+    },
+  } as unknown as BlobApi;
+  const store = createBlobSentStore({ storeId: 'store_synth', oidcToken: 'oidc.synth.jwt' }, api);
+  const key = 'a'.repeat(64);
+  assert.equal(await store.has(key), false);
+  await store.mark(key);
+  assert.equal(await store.has(key), true);
+  const put = calls.find((c) => c.fn === 'put')!;
+  assert.equal(put.path, `tally-intake-sent/${key}`);
+  assert.equal(put.opts.storeId, 'store_synth');
+  assert.equal(put.opts.oidcToken, 'oidc.synth.jwt');
+  assert.equal(put.opts.token, undefined);
+  assert.equal(put.opts.access, 'private');
+  assert.equal(put.opts.ttlDays, 30);
+  assert.equal(calls[0].opts.storeId, 'store_synth');
+});
+
+test('Blob errors other than "not found" are passed on (so Tally retries instead of risking a duplicate)', async () => {
+  const api = {
+    head: async () => {
+      throw new Error('service unavailable');
+    },
+    put: async () => ({}) as any,
+  } as unknown as BlobApi;
+  await assert.rejects(createBlobSentStore({ storeId: 'store_synth' }, api).has('b'.repeat(64)), /service unavailable/);
+});

@@ -246,7 +246,7 @@ export async function handleTallyIntake(request: Request, deps: IntakeDeps): Pro
     return json(503, { ok: false });
   }
   if (!deps.store) {
-    log('Intake confirmation not sent: duplicate protection is not configured (BLOB_READ_WRITE_TOKEN missing).');
+    log('Intake confirmation not sent: duplicate protection is not configured (BLOB_STORE_ID missing: connect the Blob store).');
     return json(503, { ok: false });
   }
 
