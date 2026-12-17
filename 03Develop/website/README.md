@@ -55,7 +55,8 @@ The form opens in a pop-up and sends to the site's own server function, `src/pag
 Nothing is stored or logged apart from short-lived counters in memory (one-way hashes, no readable IP
 or email). The counters are per server instance, so the limits are a best-effort spam guard.
 
-Setup (already done in Vercel → Settings → Environments, for Production and Preview):
+Setup (done in Vercel → Settings → Environment Variables, for **Production only**; previews show the
+form error until these are also ticked for Preview):
 
 | Variable | What it is |
 | --- | --- |
