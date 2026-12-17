@@ -11,7 +11,7 @@
 ### Launch checklist (blocking)
 
 - [ ] Confirm offer name, price, onsite location, response time (`TODO(Mila)` in `src/content/site.ts`)
-- [ ] Verify contact email
+- [x] Contact email: hello@strongwithmila.com (17 Dec 2026)
 - [x] Add real photo with alt text
 - [ ] Approve or edit About copy
 - [ ] Replace typographic wordmark with the official logo file

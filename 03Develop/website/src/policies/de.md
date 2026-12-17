@@ -16,7 +16,7 @@ Diese Datenschutzerklärung informiert darüber, wie Strong with Mila personenbe
 ## 1. Verantwortliche und Kontakt
 
 Camila Portela Jatahy Ferreira, tätig unter der Bezeichnung Strong with Mila  
-E-Mail: strongwithmila@gmail.com
+E-Mail: hello@strongwithmila.com
 
 Unter dieser E-Mail-Adresse können Sie Datenschutzanfragen stellen, Einwilligungen widerrufen und Ihre Datenschutzrechte geltend machen. Eine Datenschutzbeauftragte oder ein Datenschutzbeauftragter wurde nicht bestellt.
 
@@ -44,7 +44,7 @@ Die Website verwendet keine Cookies, keine lokalen Speicher, keine Analyse- und 
 
 ## 3. Anfragen, Kontaktformulare und Terminvereinbarungen
 
-Bei einer Kontaktaufnahme verarbeite ich Ihre Kontaktdaten, Ihre Nachricht und die für die Beantwortung, Terminvereinbarung oder Beratung erforderlichen Angaben. Wenn Sie das Kontaktformular auf meiner Website absenden, werden Ihr Name, Ihre E-Mail-Adresse, das ausgewählte Ziel und Ihre optionale Nachricht über Brevo, einen E-Mail-Versanddienst mit Sitz in Frankreich, an mein E-Mail-Postfach gesendet. Die Website selbst speichert Ihre Anfrage nicht. Die Kommunikation erfolgt per E-Mail (Gmail), WhatsApp, Instagram-Direktnachricht und bei Coaching-Kundinnen und -Kunden über Everfit. Termine können über Calendly und Google Kalender vereinbart werden; Videogespräche können über Google Meet stattfinden. Dabei können Namen, E-Mail-Adressen, Telefonnummern, Termindaten, Nachrichten sowie dienstbezogene technische Metadaten verarbeitet werden.
+Bei einer Kontaktaufnahme verarbeite ich Ihre Kontaktdaten, Ihre Nachricht und die für die Beantwortung, Terminvereinbarung oder Beratung erforderlichen Angaben. Wenn Sie das Kontaktformular auf meiner Website absenden, werden Ihr Name, Ihre E-Mail-Adresse, das ausgewählte Ziel und Ihre optionale Nachricht über Brevo, einen E-Mail-Versanddienst mit Sitz in Frankreich, an mein E-Mail-Postfach gesendet. Die Website selbst speichert Ihre Anfrage nicht. Die Kommunikation erfolgt per E-Mail (Zoho Mail), WhatsApp, Instagram-Direktnachricht und bei Coaching-Kundinnen und -Kunden über Everfit. Termine können über Calendly und Google Kalender vereinbart werden; Videogespräche können über Google Meet stattfinden. Dabei können Namen, E-Mail-Adressen, Telefonnummern, Termindaten, Nachrichten sowie dienstbezogene technische Metadaten verarbeitet werden.
 
 Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO bei vorvertraglichen Anfragen und bestehenden Coaching-Verträgen; bei sonstiger Kommunikation Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Beantwortung von Anfragen und der Organisation der Kommunikation). Bitte senden Sie keine medizinischen Unterlagen oder ausführlichen sensiblen Angaben über allgemeine Kontaktformulare, E-Mail oder soziale Medien. Bitte geben Sie keine sensiblen Informationen in Calendly-Buchungen oder Kalendereintragstiteln an. Sensible Coaching-Informationen sollen über die vorgesehenen Coaching-Formulare in Tally, Everfit oder vertrauliche Coaching-Gespräche mit den nachstehend beschriebenen Schutzmaßnahmen und Einwilligungen übermittelt werden.
 
@@ -74,7 +74,8 @@ Ich nutze externe Dienste für die nachfolgend genannten Zwecke. Diese können d
 | Brevo | Weiterleitung von Website-Anfragen an mein E-Mail-Postfach | https://www.brevo.com/legal/privacypolicy/ |
 | Tally | Aufnahme-, Einwilligungs- und Check-in-Formulare | https://tally.so/help/gdpr |
 | Everfit | Coaching, Trainingsprotokolle, Kommunikation und freiwillige Fortschrittsmessungen | https://everfit.io/privacy/ |
-| Google (Gmail, Kalender, Meet) | E-Mail, Terminplanung und Videogespräche | https://policies.google.com/privacy |
+| Zoho (Zoho Mail) | E-Mail | https://www.zoho.com/privacy.html |
+| Google (Kalender, Meet) | Terminplanung und Videogespräche | https://policies.google.com/privacy |
 <!-- if analytics -->
 | Google Analytics | Statistiken zur Website-Nutzung, nur mit Ihrer Einwilligung (siehe Abschnitt 2) | https://business.safety.google/privacy/ |
 <!-- end -->
@@ -132,7 +133,7 @@ Lokale Unterlagen befinden sich in einem gesonderten Ordner auf meinem Mac, der 
 
 Unter den gesetzlichen Voraussetzungen haben Sie das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18) und Datenübertragbarkeit (Art. 20). Erteilte Einwilligungen können Sie jederzeit widerrufen, ohne dass die Rechtmäßigkeit der Verarbeitung bis zum Widerruf berührt wird (Art. 7 Abs. 3).
 
-Sie können aus Gründen, die sich aus Ihrer besonderen Situation ergeben, einer Verarbeitung auf Grundlage berechtigter Interessen widersprechen (Art. 21 Abs. 1). Gegen Direktwerbung können Sie jederzeit ohne Begründung Widerspruch einlegen (Art. 21 Abs. 2). Wenden Sie sich hierzu an strongwithmila@gmail.com.
+Sie können aus Gründen, die sich aus Ihrer besonderen Situation ergeben, einer Verarbeitung auf Grundlage berechtigter Interessen widersprechen (Art. 21 Abs. 1). Gegen Direktwerbung können Sie jederzeit ohne Begründung Widerspruch einlegen (Art. 21 Abs. 2). Wenden Sie sich hierzu an hello@strongwithmila.com.
 
 Außerdem haben Sie das Recht, sich bei einer Datenschutzaufsichtsbehörde zu beschweren (Art. 77 DSGVO), insbesondere bei der Berliner Beauftragten für Datenschutz und Informationsfreiheit: https://www.datenschutz-berlin.de/.
 

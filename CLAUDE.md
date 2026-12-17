@@ -16,7 +16,7 @@ Default workflow: inspect repository and relevant source documents → identify 
 - Founder and coach: Mila.
 - Based in Berlin, Germany. Primary audience: English-speaking women in Berlin, especially beginners and women returning to strength training, who want personal support and realistic nutrition structure.
 - Instagram: **@strongwithmila**.
-- Contact: **strongwithmila@gmail.com** (verify before publication).
+- Contact: **hello@strongwithmila.com** (Mila's decision, 17 Dec 2026).
 - Category: women's personal training, strength training, general nutrition coaching, body literacy, cycle-aware coaching and accountability, combining onsite and digital support.
 - Core promise: **Strong with Mila helps women train with confidence, fuel with structure and understand their bodies without shame.**
 - Main brand expression: **Train your body. Fuel your body. Understand your body.**

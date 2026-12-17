@@ -23,7 +23,7 @@ export interface FaqItem {
 
 export const contact = {
   // TODO(Mila): verify the address before publication.
-  email: 'strongwithmila@gmail.com',
+  email: 'hello@strongwithmila.com',
   instagramHandle: 'strongwithmila',
   city: 'Berlin, Germany',
 };

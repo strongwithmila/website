@@ -16,7 +16,7 @@ A record of the discussions and decisions from every Claude chat about this proj
 | Stack | Astro static site plus one server function (`/api/enquiry`) | Decided |
 | Hosting | Vercel, official domain `strongwithmila.com`, with www redirecting to it (308) (was `strongwithmila.vercel.app`, earlier `strong-website.vercel.app`, until Dec 2026), function region Frankfurt (fra1) | Decided |
 | Repository | `github.com/strongwithmila/website` (public), work goes straight to `main` | Decided |
-| Enquiries | Own form → Vercel function → Brevo (EU) → strongwithmila@gmail.com, nothing stored | Decided |
+| Enquiries | Own form → Vercel function → Brevo (EU) → hello@strongwithmila.com (Zoho Mail; was strongwithmila@gmail.com until 17 Dec 2026), nothing stored | Decided |
 | Brand colours | Brand-board codes (see 2 Nov) | Decided |
 | Typography | Playfair Display 400 headings, Montserrat body/labels, Allura only for wordmark and short notes | Decided |
 | Offer name | "Your 4-week strength & nutrition foundation" shown as a neutral title | Open |
@@ -277,7 +277,7 @@ From the chats and [ROADMAP.md](03Develop/website/docs/ROADMAP.md):
 1. **Offer name:** "Strong Foundations" vs "Strong Through Your Cycle" (or keep the neutral title).
 2. **Price and founding-client offer:** about €599 and a founding price are not confirmed. "Limited spots" stays off until availability is real.
 3. **Onsite location** (studio) and the expected **reply time**.
-4. **Contact email:** verify strongwithmila@gmail.com before launch.
+4. ~~**Contact email**~~ Decided 17 Dec 2026: hello@strongwithmila.com.
 5. **About copy:** final approval (the current text is Mila's 2 Nov copy).
 6. **Official logo in the header:** the site still uses a typographic wordmark.
 7. **Logo tagline:** "Strength • Nutrition • Cycle Aware" vs "Train • Fuel • Understand".

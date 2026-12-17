@@ -23,8 +23,7 @@
   - Impressum and Datenschutzerklärung, plus a professional legal review
   - Brevo and Vercel data-processing agreements (DPAs)
   - how long enquiries are kept
-  - custom domain, `SITE_URL` and sitemap
-  - verify the contact email
+  - sitemap (domain strongwithmila.com is connected)
   - test a real form submission on the live site
   - check the site on real phones
 - **Uncommitted work:** none, apart from this file.

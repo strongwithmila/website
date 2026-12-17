@@ -16,7 +16,7 @@ This notice explains how Strong with Mila processes personal data when you visit
 ## 1. Controller and contact
 
 Camila Portela Jatahy Ferreira, operating under the name Strong with Mila  
-Email: strongwithmila@gmail.com
+Email: hello@strongwithmila.com
 
 Please use this email for privacy enquiries, withdrawal of consent and requests concerning your personal data. No data protection officer has been appointed.
 
@@ -44,7 +44,7 @@ The website does not use cookies, local storage, analytics or tracking. Fonts ar
 
 ## 3. Enquiries, contact forms and appointments
 
-If you contact me, I process your contact details, message and information needed to respond, arrange an appointment or discuss coaching. When you send the enquiry form on my website, your name, email address, selected goal and optional message are sent to my email inbox through Brevo, an email delivery service based in France. The website itself does not store your enquiry. I communicate by email (Gmail), WhatsApp, Instagram direct messages and, for clients, Everfit. Appointments may be scheduled with Calendly and Google Calendar, and video calls may take place through Google Meet. Booking and communication data may include names, email addresses, phone numbers, appointment information, messages and technical metadata relevant to the service.
+If you contact me, I process your contact details, message and information needed to respond, arrange an appointment or discuss coaching. When you send the enquiry form on my website, your name, email address, selected goal and optional message are sent to my email inbox through Brevo, an email delivery service based in France. The website itself does not store your enquiry. I communicate by email (Zoho Mail), WhatsApp, Instagram direct messages and, for clients, Everfit. Appointments may be scheduled with Calendly and Google Calendar, and video calls may take place through Google Meet. Booking and communication data may include names, email addresses, phone numbers, appointment information, messages and technical metadata relevant to the service.
 
 Processing is based on Article 6(1)(b) GDPR for requests relating to a potential or existing coaching agreement, or Article 6(1)(f) GDPR for other correspondence (my legitimate interest in responding to enquiries and organising communication). Please do not send medical documents or detailed sensitive information through general enquiries, email or social media messages. Do not include sensitive information in Calendly bookings or calendar event titles. Sensitive coaching information should be provided through the designated Tally coaching forms, Everfit or private coaching calls, subject to the safeguards and consent described below.
 
@@ -74,7 +74,8 @@ I use external services for the purposes below. They may receive data necessary 
 | Brevo | Sending website enquiries to my email inbox | https://www.brevo.com/legal/privacypolicy/ |
 | Tally | Client intake, consent and check-in forms | https://tally.so/help/gdpr |
 | Everfit | Coaching, workout logs, communication and optional progress measures | https://everfit.io/privacy/ |
-| Google (Gmail, Calendar, Meet) | Email, scheduling and online meetings | https://policies.google.com/privacy |
+| Zoho (Zoho Mail) | Email | https://www.zoho.com/privacy.html |
+| Google (Calendar, Meet) | Scheduling and online meetings | https://policies.google.com/privacy |
 <!-- if analytics -->
 | Google Analytics | Website usage statistics, only with your consent (see section 2) | https://business.safety.google/privacy/ |
 <!-- end -->
@@ -132,7 +133,7 @@ Local records are kept in a dedicated folder on my Mac, which is protected by fu
 
 Subject to the conditions in the GDPR, you have the right to access your personal data (Article 15), correct it (Article 16), request deletion (Article 17), restrict processing (Article 18), and receive or transfer data (Article 20). You may withdraw consent at any time, without affecting the lawfulness of processing before withdrawal (Article 7(3)).
 
-You may object on grounds relating to your particular situation to processing based on legitimate interests (Article 21(1)). You may object to direct marketing at any time without giving a reason (Article 21(2)). Contact strongwithmila@gmail.com to exercise your rights.
+You may object on grounds relating to your particular situation to processing based on legitimate interests (Article 21(1)). You may object to direct marketing at any time without giving a reason (Article 21(2)). Contact hello@strongwithmila.com to exercise your rights.
 
 You also have the right to lodge a complaint with a supervisory authority, including the Berlin Commissioner for Data Protection and Freedom of Information (Berliner Beauftragte für Datenschutz und Informationsfreiheit), https://www.datenschutz-berlin.de/ (Article 77 GDPR).
 
