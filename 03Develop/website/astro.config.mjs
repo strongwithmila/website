@@ -17,7 +17,7 @@ export default defineConfig({
         'https://calendar.zoho.eu/zc/view/slot-booking/0801123e76f0588d9cc535df1bbf5e8300007f882915d33d5d4132cc142050e76307c21018f8bce312a51244d25bf48a8306b1047a5d18eb757a660987ae7e09e25d',
     },
   },
-  // Pages stay static; only /api/enquiry runs as a small server function on Vercel.
+  // Pages stay static; only /api/enquiry and /api/webhooks/tally/intake run as server functions.
   adapter: vercel(),
   // Private settings for sending enquiry emails, set in Vercel (Settings → Environments).
   // Read on the server only, never sent to the browser.
@@ -26,6 +26,10 @@ export default defineConfig({
       BREVO_API_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
       ENQUIRY_TO_EMAIL: envField.string({ context: 'server', access: 'secret', optional: true }),
       ENQUIRY_FROM_EMAIL: envField.string({ context: 'server', access: 'secret', optional: true }),
+      // Tally Client Intake Form webhook (src/pages/api/webhooks/tally/intake.ts)
+      TALLY_INTAKE_SIGNING_SECRET: envField.string({ context: 'server', access: 'secret', optional: true }),
+      // Added by Vercel when the private Blob store is connected; used for duplicate protection
+      BLOB_READ_WRITE_TOKEN: envField.string({ context: 'server', access: 'secret', optional: true }),
     },
   },
 });

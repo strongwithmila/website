@@ -40,6 +40,22 @@ export const enquiryConfirmation = {
   replyToEmail: contact.email,
 };
 
+// Automatic confirmation email for the Tally Client Intake Form (webhook at
+// /api/webhooks/tally/intake). Wording and design live in Brevo template 4. Only the
+// respondent's email address is sent to Brevo, never the intake answers.
+// Set enabled to false to stop sending (the webhook then answers without emailing).
+export const intakeConfirmation = {
+  enabled: true,
+  formId: 'yPbN4W', // "Strong with Mila — Client Intake Form"
+  // The email question. Tally webhooks name fields "question_<id>"; if confirmations are not sent,
+  // the Vercel log lists the form's email field keys so this can be corrected.
+  emailFieldId: '5306776c-970f-4b96-8e34-1c01ba8f3f78',
+  templateId: 4, // "SWM | Client Intake Confirmation"
+  senderName: 'Mila | Coaching',
+  senderEmail: 'coaching@strongwithmila.com',
+  replyToEmail: 'coaching@strongwithmila.com',
+};
+
 export const instagramUrl = `https://www.instagram.com/${contact.instagramHandle}/`;
 
 export const seo = {

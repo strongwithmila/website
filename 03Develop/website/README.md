@@ -30,6 +30,7 @@ Almost everything you'd want to change lives in **one file: `src/content/site.ts
 | FAQ | `faq` |
 | Email / Instagram | `contact` |
 | Enquiry confirmation email on/off, Brevo template, sender | `enquiryConfirmation` |
+| Tally intake confirmation email on/off, form, template, sender | `intakeConfirmation` |
 | Page title & Google description | `seo` |
 
 Every `TODO(Mila)` comment marks something unconfirmed. Search for it before launch.
@@ -69,6 +70,16 @@ form error until these are also ticked for Preview):
 - `PUBLIC_FORM_ENDPOINT` can point the form somewhere else; set it to an empty value to fall back
   to opening a pre-filled email.
 - Privacy policy must name Vercel and Brevo as processors and state how long enquiries are kept.
+
+## Tally intake confirmation
+
+The Tally Client Intake Form calls `/api/webhooks/tally/intake`, which sends the respondent Brevo
+template 4. It checks Tally's signature, reads only the email address, never stores or logs intake
+answers, and uses a private Vercel Blob store (hashed submission IDs, deleted after 30 days) so each
+submission is confirmed once. Setup, privacy details and testing: `docs/TALLY-INTAKE-WEBHOOK.md`.
+
+Extra Vercel settings: `TALLY_INTAKE_SIGNING_SECRET` (Sensitive) and `BLOB_READ_WRITE_TOKEN`
+(added automatically when the Blob store is connected).
 
 ## Privacy policy
 

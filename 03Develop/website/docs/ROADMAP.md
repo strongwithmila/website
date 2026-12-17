@@ -18,6 +18,9 @@
 - [x] Choose form service (Brevo via a Vercel function)
 - [ ] Sign Brevo and Vercel DPAs; test a real submission on the live site
 - [x] Enquiry confirmation email live and tested (17 Dec 2026)
+- [ ] Review the Tally intake webhook, then follow docs/TALLY-INTAKE-WEBHOOK.md (Blob store, signing secret, deploy, connect Tally, synthetic test)
+- [ ] Confirm the Vercel plan: the free Hobby plan is for personal/non-commercial use only
+- [ ] Mention the intake confirmation email and the Tally webhook in the privacy policy (EN + DE)
 - [ ] Optional: tick Preview for the Brevo settings in Vercel so preview copies can send test enquiries
 - [ ] Mention the confirmation email in the privacy policy (EN + DE)
 - [x] Choose host (Vercel)
