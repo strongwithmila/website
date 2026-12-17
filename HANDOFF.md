@@ -80,6 +80,7 @@ Last swept: 2026-11-26 (sessions 2026-10-29 → 2026-11-26, 5 sessions in this f
 ### Outside Claude (Vercel, Brevo, domain, legal review)
 - [ ] Sign the Brevo DPA and the Vercel DPA. Limit the Brevo API key to sending only.
 - [x] Connect the custom domain strongwithmila.com (16 Dec; now the site default)
-- [ ] In Vercel, remove or update any old `SITE_URL` value, make strongwithmila.com the primary domain, and send email from that domain.
+- [x] In Vercel, strongwithmila.com is the main domain and www redirects to it; no `SITE_URL` is set (16 Dec).
+- [ ] Send email from the strongwithmila.com domain.
 - [ ] Have the Impressum, Datenschutzerklärung and form consent text professionally reviewed.
 - [ ] GitHub: invite the reviewer as a collaborator, and add a protection rule to `main` if Mila wants one.
