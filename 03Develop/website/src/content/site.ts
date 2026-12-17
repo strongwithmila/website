@@ -28,18 +28,6 @@ export const contact = {
   city: 'Berlin, Germany',
 };
 
-// Automatic confirmation email sent to the visitor after a successful enquiry.
-// The wording and design live in Brevo (Transactional → Templates). Only the visitor's
-// email address is sent to the template: no name, answers or message.
-// Set enabled to false to stop sending it (the enquiry to Mila keeps working).
-export const enquiryConfirmation = {
-  enabled: true,
-  templateId: 1, // "SWM | Website Enquiry Confirmation"
-  senderName: 'Strong with Mila',
-  senderEmail: contact.email,
-  replyToEmail: contact.email,
-};
-
 export const instagramUrl = `https://www.instagram.com/${contact.instagramHandle}/`;
 
 export const seo = {

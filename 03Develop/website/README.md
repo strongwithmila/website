@@ -13,7 +13,6 @@ plain CSS with brand tokens, self-hosted fonts (no Google Fonts requests, no coo
 npm install
 npm run dev        # http://localhost:4321
 npm run build      # type check + production build into dist/
-npm test           # enquiry form server tests (no real emails sent)
 npm run preview    # serve the built site
 ```
 
@@ -29,7 +28,6 @@ Almost everything you'd want to change lives in **one file: `src/content/site.ts
 | About text, photo, credentials | `about` (put the photo in `public/images/`) |
 | FAQ | `faq` |
 | Email / Instagram | `contact` |
-| Enquiry confirmation email on/off, Brevo template, sender | `enquiryConfirmation` |
 | Page title & Google description | `seo` |
 
 Every `TODO(Mila)` comment marks something unconfirmed. Search for it before launch.
@@ -38,22 +36,10 @@ Every `TODO(Mila)` comment marks something unconfirmed. Search for it before lau
 
 Fields: name, email, broad goal, optional message, consent. No health data is collected.
 
-The form opens in a pop-up and sends to the site's own server function, `src/pages/api/enquiry.ts`
-(logic in `src/lib/enquiry.ts`, tests in `tests/enquiry.test.ts`). On each submission it:
-
-1. Refuses other websites and more than 5 submissions per visitor in 10 minutes.
-2. Drops spam (hidden "company" field) and re-checks the details.
-3. Emails the enquiry to Mila through **Brevo** (EU email service). Reply-to is the visitor, so Mila
-   can just press Reply. If this fails, the visitor sees an error and can try again.
-4. Sends the visitor **one confirmation email** from Brevo template 1 ("SWM | Website Enquiry
-   Confirmation"), from and reply-to hello@strongwithmila.com. Only the visitor's address is sent to
-   Brevo for it: no name, answers or message. It does not add anyone to a list or newsletter. At most
-   one per address per hour. If it fails, the enquiry still counts as received: the visitor sees the
-   normal thank-you message and the reason is written to the Vercel log. Edit the email itself in
-   Brevo → Transactional → Templates; switch it off with `enquiryConfirmation.enabled` in `site.ts`.
-
-Nothing is stored or logged apart from short-lived counters in memory (one-way hashes, no readable IP
-or email). The counters are per server instance, so the limits are a best-effort spam guard.
+The form opens in a pop-up and sends to the site's own server function, `src/pages/api/enquiry.ts`.
+That function re-checks the details, drops spam (hidden "company" field) and emails the enquiry to
+Mila through **Brevo** (EU email service). Reply-to is the visitor, so Mila can just press Reply.
+Nothing is stored or logged; the enquiry only exists in the inbox.
 
 Setup (already done in Vercel → Settings → Environments, for Production and Preview):
 
